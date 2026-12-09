@@ -17,8 +17,8 @@
         @endif
 
         <li class="px-2 pt-3 text-xs uppercase text-cyan-400">Transaksi</li>
-        <x-sidebar.single-link route="stok-masuk.index" label="Stok Masuk" icon="📥" />
-        <x-sidebar.single-link route="stok-keluar.index" label="Stok Keluar" icon="📤" />
+        <x-sidebar.single-link route="stok_masuk.index" label="Stok Masuk" icon="📥" />
+        <x-sidebar.single-link route="stok_keluar.index" label="Stok Keluar" icon="📤" />
         <x-sidebar.single-link route="order.index" label="Order" icon="🧾" />
         <x-sidebar.single-link route="biaya.index" label="Biaya Operasional" icon="💡" />
 

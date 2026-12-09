@@ -1,7 +1,25 @@
 <?php
 
+use App\Http\Controllers\AdminPanelController;
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\BiayaController;
+use App\Http\Controllers\LoginController;
+use App\Http\Middleware\CekLogin;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
+// Halaman login (mendukung URL / dan /login dengan method GET)
+Route::get('/', [LoginController::class, 'index'])->name('login');
+Route::get('/login', [LoginController::class, 'index']);
+Route::post('/login', [LoginController::class, 'login'])->name('login.proses');
+
+// Halaman untuk yang sudah login
+Route::middleware(CekLogin::class)->group(function () {
+    Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+    Route::get('/admin-panel', [AdminPanelController::class, 'index'])->name('dashboard');
+
+    // Daftar Isi
+        // Daftar Isi
+    Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
+    Route::get('/biaya', [BiayaController::class, 'index'])->name('biaya.index');
 });

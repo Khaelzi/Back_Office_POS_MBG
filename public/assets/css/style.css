@@ -1,0 +1,104 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* Checkbox pengatur sidebar di HP (disembunyikan) */
+#menu { display: none; }
+
+/* NAVBAR */
+.navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 16px; background: #082f49; color: #fff;
+}
+.navbar .kiri { display: flex; align-items: center; gap: 12px; }
+.navbar .judul { font-size: 18px; font-weight: 600; }
+.tombol-menu { font-size: 24px; cursor: pointer; display: none; }
+.navbar .kanan { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.btn-keluar {
+    background: #f97316; color: #fff; border: 0; border-radius: 8px;
+    padding: 6px 12px; font-weight: 600; cursor: pointer;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed; top: 56px; bottom: 0; left: 0; z-index: 40; width: 256px;
+    overflow-y: auto; background: #082f49; padding: 16px 12px; color: #fff;
+    font-size: 14px; font-weight: 500; transition: transform .3s;
+}
+.sidebar li a { display: flex; gap: 12px; padding: 8px 12px; border-radius: 8px; }
+.sidebar li a:hover, .sidebar li a.aktif { background: #0e7490; }
+.sidebar .grup { padding: 12px 8px 4px; font-size: 12px; text-transform: uppercase; color: #22d3ee; }
+
+/* ISI HALAMAN */
+.isi { margin: 56px 0 0 256px; padding: 16px; }
+
+/* BANNER GESER (3 slide) */
+.banner { position: relative; overflow: hidden; border-radius: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+.banner input { display: none; }
+.track { display: flex; transition: transform .5s; }
+.slide {
+    position: relative; flex: 0 0 100%; height: 320px; color: #fff;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+    overflow: hidden;
+}
+
+/* Gambar latar dari tag <img> */
+.slide-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: 0;
+}
+
+/* Lapisan gelap di atas gambar agar teks tetap terbaca */
+.slide::before {
+    content: ""; position: absolute; inset: 0;
+    background: rgba(0,0,0,.4); z-index: 1;
+}
+
+.slide-konten { position: relative; z-index: 2; }
+.slide h2 { font-size: 28px; }
+.slide p { font-size: 15px; }
+
+/* Warna gradient sebagai cadangan jika gambar belum tersedia atau gagal dimuat */
+.slide1 { background: linear-gradient(90deg, #0c4a6e, #0891b2); }
+.slide2 { background: linear-gradient(90deg, #ea580c, #ef4444); }
+.slide3 { background: linear-gradient(90deg, #0f766e, #10b981); }
+
+#s1:checked ~ .track { transform: translateX(0); }
+#s2:checked ~ .track { transform: translateX(-100%); }
+#s3:checked ~ .track { transform: translateX(-200%); }
+
+/* Tombol panah */
+.panah {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
+    background: rgba(255,255,255,.8); color: #000; border-radius: 50%;
+    width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
+    font-size: 22px; cursor: pointer;
+}
+.panah.kiri { left: 12px; }
+.panah.kanan { right: 12px; }
+
+/* Titik penunjuk */
+.titik { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 5; }
+.titik label { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.6); cursor: pointer; }
+#s1:checked ~ .titik label[for="s1"],
+#s2:checked ~ .titik label[for="s2"],
+#s3:checked ~ .titik label[for="s3"] { background: #fff; }
+
+/* Tombol panah hanya tampil di slide yang aktif */
+.panah { display: none; }
+#s1:checked ~ .p1 { display: flex; }
+#s2:checked ~ .p2 { display: flex; }
+#s3:checked ~ .p3 { display: flex; }
+
+/* HP */
+@media (max-width: 767px) {
+    .tombol-menu { display: block; }
+    .sidebar { transform: translateX(-100%); }
+    #menu:checked ~ .sidebar { transform: none; }
+    .isi { margin-left: 0; }
+    .slide { height: 224px; }
+    .slide h2 { font-size: 22px; }
+    .navbar .kanan span { display: none; }
+}

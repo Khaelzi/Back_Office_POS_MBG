@@ -4,6 +4,9 @@ use App\Http\Controllers\AdminPanelController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\BiayaController;
 use App\Http\Controllers\LoginController;
+use App\Http\Controllers\MejaController;
+use App\Http\Controllers\PromoController;
+use App\Http\Controllers\SupplierController;
 use App\Http\Middleware\CekLogin;
 use Illuminate\Support\Facades\Route;
 
@@ -22,4 +25,7 @@ Route::middleware(CekLogin::class)->group(function () {
         // Daftar Isi
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
     Route::get('/biaya', [BiayaController::class, 'index'])->name('biaya.index');
+    Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
+    Route::get('/promo', [PromoController::class, 'index'])->name('promo.index');
+    Route::get('/meja', [MejaController::class, 'index'])->name('meja.index');
 });

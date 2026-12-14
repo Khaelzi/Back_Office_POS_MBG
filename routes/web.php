@@ -9,6 +9,8 @@ use App\Http\Controllers\PromoController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StokMasukController;
 use App\Http\Controllers\StokKeluarController;
+use App\Http\Controllers\BahanMakananController;
+use App\Http\Controllers\OrderController;
 use App\Http\Middleware\CekLogin;
 use Illuminate\Support\Facades\Route;
 
@@ -32,4 +34,6 @@ Route::middleware(CekLogin::class)->group(function () {
     Route::get('/meja', [MejaController::class, 'index'])->name('meja.index');
     Route::get('/stok_masuk', [StokMasukController::class, 'index'])->name('stok_masuk.index');
     Route::get('/stok_keluar', [StokKeluarController::class, 'index'])->name('stok_keluar.index');
+    Route::get('/bahan_makanan', [BahanMakananController::class, 'index'])->name('bahan_makanan.index');
+    Route::get('/order', [OrderController::class, 'index'])->name('order.index');
 });

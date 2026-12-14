@@ -4,7 +4,7 @@
         <x-sidebar.single-link route="dashboard" label="Dashboard" icon="🏠" />
 
         <li class="px-2 pt-3 text-xs uppercase text-cyan-400">Master Data</li>
-        <x-sidebar.single-link route="bahan.index" label="Bahan Makanan" icon="🦐" />
+        <x-sidebar.single-link route="bahan_makanan.index" label="Bahan Makanan" icon="🦐" />
         <x-sidebar.single-link route="supplier.index" label="Supplier" icon="🚚" />
         <x-sidebar.single-link route="kategori.index" label="Kategori Menu" icon="🗂️" />
         <x-sidebar.single-link route="menu.index" label="Menu" icon="🦀" />

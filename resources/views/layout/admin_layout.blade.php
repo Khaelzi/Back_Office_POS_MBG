@@ -7,6 +7,21 @@
     <script src="https://cdn.jsdelivr.net/npm/@@tailwindcss/browser@4"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link rel="icon" type="image/png" href="{{ asset('assets/img/logo.jpg') }}">
+    <style>
+    button,
+    [type="submit"],
+    [type="reset"],
+    [type="button"],
+    select,
+    summary,
+    label[for] {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+</style>
 </head>
 <body>
        <x-navbar></x-navbar>

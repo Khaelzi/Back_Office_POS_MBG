@@ -2,10 +2,9 @@
 
 use App\Http\Controllers\AdminPanelController;
 use App\Http\Controllers\KategoriController;
-use App\Http\Controllers\BiayaController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\OpsiMenuController;
 use App\Http\Controllers\LoginController;
-use App\Http\Controllers\MejaController;
-use App\Http\Controllers\PromoController;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\StokMasukController;
 use App\Http\Controllers\StokKeluarController;
@@ -26,14 +25,23 @@ Route::middleware(CekLogin::class)->group(function () {
     Route::get('/admin-panel', [AdminPanelController::class, 'index'])->name('dashboard');
 
     // Daftar Isi
-        // Daftar Isi
+
+    // Kategori Menu
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori.index');
-    Route::get('/biaya', [BiayaController::class, 'index'])->name('biaya.index');
+    Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
+    Route::put('/kategori/{id}', [KategoriController::class, 'update'])->name('kategori.update');
+    Route::delete('/kategori/{id}', [KategoriController::class, 'destroy'])->name('kategori.destroy');
+
+    // Menu
+    Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
+    Route::post('/menu', [MenuController::class, 'store'])->name('menu.store');
+    Route::put('/menu/{id}', [MenuController::class, 'update'])->name('menu.update');
+    Route::delete('/menu/{id}', [MenuController::class, 'destroy'])->name('menu.destroy');
+
     Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
-    Route::get('/promo', [PromoController::class, 'index'])->name('promo.index');
-    Route::get('/meja', [MejaController::class, 'index'])->name('meja.index');
     Route::get('/stok_masuk', [StokMasukController::class, 'index'])->name('stok_masuk.index');
     Route::get('/stok_keluar', [StokKeluarController::class, 'index'])->name('stok_keluar.index');
     Route::get('/bahan_makanan', [BahanMakananController::class, 'index'])->name('bahan_makanan.index');
     Route::get('/order', [OrderController::class, 'index'])->name('order.index');
+    Route::get('/opsi_menu', [OrderController::class, 'index'])->name('opsi_menu.index');
 });

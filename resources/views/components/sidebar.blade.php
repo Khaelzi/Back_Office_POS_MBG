@@ -1,29 +1,22 @@
 <div class="flex flex-col bg-sky-950 md:w-64 md:shrink-0">
 <aside id="sidebar" class="fixed top-14 bottom-0 left-0 z-40 flex w-64 -translate-x-full flex-col overflow-y-auto bg-sky-950 px-3 py-4 transition-transform md:static md:flex-1 md:translate-x-0 md:overflow-visible" aria-label="Sidebar">
     <ul class="space-y-1 font-medium">
-        <x-sidebar.single-link route="dashboard" label="Dashboard" icon="🏠" />
+    <x-sidebar.single-link route="dashboard" label="Dashboard" icon="🏠"></x-sidebar.single-link>
 
         <li class="px-2 pt-3 text-xs uppercase text-cyan-400">Master Data</li>
-        <x-sidebar.single-link route="bahan_makanan.index" label="Bahan Makanan" icon="🦐" />
-        <x-sidebar.single-link route="supplier.index" label="Supplier" icon="🚚" />
-        <x-sidebar.single-link route="kategori.index" label="Kategori Menu" icon="🗂️" />
-        <x-sidebar.single-link route="menu.index" label="Menu" icon="🦀" />
-        <x-sidebar.single-link route="opsi.index" label="Opsi Menu" icon="🌶️" />
-        <x-sidebar.single-link route="resep.index" label="Resep" icon="📖" />
-        <x-sidebar.single-link route="promo.index" label="Promo" icon="🏷️" />
-        <x-sidebar.single-link route="meja.index" label="Meja" icon="🪑" />
-        @if (session('role') === 'admin')
-            <x-sidebar.single-link route="user.index" label="Pengguna" icon="👤" />
-        @endif
+        <x-sidebar.single-link route="bahan_makanan.index" label="Bahan Makanan" icon="🦐"></x-sidebar.single-link>
+        <x-sidebar.single-link route="supplier.index" label="Supplier" icon="🚚"></x-sidebar.single-link>
+        <x-sidebar.single-link route="kategori.index" label="Kategori Menu" icon="🗂️"></x-sidebar.single-link>
+        <x-sidebar.single-link route="menu.index" label="Menu" icon="🦀"></x-sidebar.single-link>
+        <x-sidebar.single-link route="opsi_menu.index" label="Opsi Menu" icon="🌶️"></x-sidebar.single-link>
 
         <li class="px-2 pt-3 text-xs uppercase text-cyan-400">Transaksi</li>
-        <x-sidebar.single-link route="stok_masuk.index" label="Stok Masuk" icon="📥" />
-        <x-sidebar.single-link route="stok_keluar.index" label="Stok Keluar" icon="📤" />
-        <x-sidebar.single-link route="order.index" label="Order" icon="🧾" />
-        <x-sidebar.single-link route="biaya.index" label="Biaya Operasional" icon="💡" />
+        <x-sidebar.single-link route="stok_masuk.index" label="Stok Masuk" icon="📥"></x-sidebar.single-link>
+        <x-sidebar.single-link route="stok_keluar.index" label="Stok Keluar" icon="📤"></x-sidebar.single-link>
+        <x-sidebar.single-link route="order.index" label="Order" icon="🧾"></x-sidebar.single-link>
 
         <li class="px-2 pt-3 text-xs uppercase text-cyan-400">Laporan</li>
-        <x-sidebar.single-link route="laporan" label="Laporan Laba/Rugi" icon="📊" />
+        <x-sidebar.single-link route="laporan" label="Laporan Laba/Rugi" icon="📊"></x-sidebar.single-link>
     </ul>
     {{-- Banner foto (memanjang mengisi ruang kosong) + video --}}
     <div class="flex flex-1 flex-col gap-3 pt-6">
